@@ -1,0 +1,125 @@
+.entry-locked{overflow:hidden}
+.entry-screen{
+ position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;
+ max-width:none;max-height:none;color:#c0ffec;background:transparent;overflow:hidden;
+}
+.entry-screen[open]{display:block}
+.entry-screen::backdrop{background:transparent}
+.entry-film{
+ isolation:isolate;position:absolute;inset:0;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 52%,#154038 0%,#102b26 40%,#091c19 86%);
+ overflow:hidden;
+}
+.entry-film::before{
+ content:"";position:absolute;inset:clamp(13px,3vw,48px);border:1px solid #9af9dc29;border-radius:8px;
+ pointer-events:none;
+}
+.entry-content{z-index:1;position:relative;text-align:center;padding:28px 16px;max-width:100%}
+.entry-content .entry-kicker{
+ font:650 clamp(.65rem,1.25vw,.88rem)/1.5 Manrope,system-ui,sans-serif;letter-spacing:.15em;
+ margin:0 0 16px;color:#afe5d4;
+}
+.entry-content h2{
+ font:400 clamp(3.1rem,10vw,8.2rem)/1 Pirata,Georgia,serif;
+ margin:0 0 clamp(22px,4vw,46px);color:#d1fff0;
+}
+.entry-start{
+ min-width:148px;min-height:52px;padding:11px 17px;display:inline-flex;align-items:center;justify-content:center;gap:14px;
+ border-radius:100px;border:1px solid #99efcb;color:#112a23;background:#b9f5dc;
+ font:740 1rem/1.2 Manrope,system-ui,sans-serif;cursor:pointer;
+}
+.entry-start:hover{background:#ddfff0}
+.entry-start:focus-visible{outline:2px solid #baffe5;outline-offset:5px}
+.entry-branches{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.entry-branches path{
+ fill:none;stroke:#baffeb;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;
+ stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #66eecf);
+}
+.entry-branches .entry-fork{stroke:#87dccb;stroke-width:.66}
+.entry-strike .entry-branches path{animation:entry-charge 580ms var(--branch-delay) cubic-bezier(.19,.81,.31,1) both}
+.entry-strike .entry-content{animation:entry-copy 350ms ease-out both}
+.entry-strike .entry-film{animation:entry-clear 830ms ease both}
+@keyframes entry-charge{
+ 0%{opacity:0;stroke-dashoffset:1}
+ 14%{opacity:.84}
+ 46%{opacity:.92;stroke-dashoffset:0}
+ 100%{opacity:0;stroke-dashoffset:0}
+}
+@keyframes entry-copy{0%,18%{opacity:1}100%{opacity:0}}
+@keyframes entry-clear{0%,47%{opacity:1}100%{opacity:0}}
+@media(max-width:360px){.entry-content .entry-kicker{letter-spacing:.08em}}
+
+/* The switch is a small board, not a capsule. Leaves grow from its pins. */
+.entry-trigger{width:min(238px,90vw);height:94px;position:relative;margin-inline:auto;display:grid;place-items:center}
+.entry-chip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.entry-chip path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.entry-chip .chip-silhouette{fill:#194438;stroke:#8bddbc;stroke-width:1.15}
+.entry-chip .chip-pins{stroke:#86d6c7;stroke-width:1.1;opacity:.82}
+.entry-chip .chip-leaves{fill:#92d27537;stroke:#bde497;stroke-width:1}
+.entry-chip .chip-veins{stroke:#d6f0b2;stroke-width:.64;opacity:.66}
+.entry-trigger .entry-start{
+ clip-path:polygon(9% 0,91% 0,100% 23%,100% 77%,91% 100%,9% 100%,0 77%,0 23%);
+ min-width:128px;min-height:44px;border:0;border-radius:0;background:#c0f7dc;
+}
+.entry-trigger .entry-start:hover{background:#e1fff2}
+.entry-trigger .entry-start:focus-visible{outline:0;box-shadow:inset 0 0 0 3px #265340}
+.entry-trigger:has(.entry-start:focus-visible) .chip-silhouette{stroke:#defff0;stroke-width:2}
+.entry-content h2{margin-bottom:clamp(10px,2.6vw,35px)}
+.entry-strike .entry-film{animation-duration:720ms}
+.entry-strike .entry-content{animation-duration:310ms}
+.entry-strike .entry-branches .entry-bolt{animation:entry-signal 540ms var(--branch-delay) linear both}
+.entry-strike .entry-branches .entry-fork{animation:entry-signal 405ms var(--branch-delay) linear both}
+.entry-strike .entry-branches .entry-leaf{
+ fill:#9cde8e27;stroke:#b5e895;stroke-width:.95;
+ animation:entry-signal 380ms var(--branch-delay) linear both;
+}
+.entry-branches .entry-pad{opacity:0;fill:#b2ffe7;filter:drop-shadow(0 0 3px #73f2c8)}
+.entry-strike .entry-branches .entry-pad{animation:entry-pad 390ms var(--branch-delay) ease-out both}
+@keyframes entry-signal{
+ 0%{opacity:0;stroke-dashoffset:1}
+ 12%{opacity:.9;stroke-dashoffset:.57}
+ 33%{opacity:.9;stroke-dashoffset:.17}
+ 52%{opacity:.83;stroke-dashoffset:0}
+ 72%{opacity:.57;stroke-dashoffset:0}
+ 100%{opacity:0;stroke-dashoffset:0}
+}
+@keyframes entry-pad{0%,28%{opacity:0}46%{opacity:.82}100%{opacity:0}}
+
+/* An engraved wordmark and a switch whose four arms echo the spark. */
+.entry-screen[lang="ru"] .entry-trigger .entry-start{
+ font:650 1.65rem/.96 Alumni,Manrope,system-ui,sans-serif;letter-spacing:.035em;
+}
+.entry-screen[lang="en"] .entry-trigger .entry-start{
+ font:400 1.38rem/1 Pirata,Georgia,serif;letter-spacing:.02em;
+}
+.entry-trigger .entry-start{clip-path:polygon(10% 0,90% 0,100% 25%,100% 75%,90% 100%,10% 100%,0 75%,0 25%)}
+.entry-trigger .entry-start span{font:600 .75em/1 Manrope,system-ui,sans-serif}
+
+/* Closely spaced parallel traces: the primary pulse is quick, echoes linger. */
+.entry-strike .entry-film{animation-duration:660ms}
+.entry-strike .entry-content{animation-duration:285ms}
+.entry-strike .entry-branches .entry-bolt{stroke-width:.96;animation-duration:455ms}
+.entry-strike .entry-branches .entry-fork{stroke-width:.68;animation-duration:380ms}
+.entry-strike .entry-branches .entry-leaf{stroke-width:.70;animation-duration:340ms}
+.entry-strike .entry-branches .entry-pad{animation-duration:320ms}
+
+/* Lower the green field, and give the wordmark and switch one common width. */
+.entry-film{background:radial-gradient(ellipse at 50% 52%,#0e2c24 0%,#0a211b 42%,#061410 87%)}
+.entry-film::before{border-color:#9af9dc21}
+.entry-content .entry-kicker{color:#9ad0bd}
+.entry-content h2{
+ width:max-content;max-width:100%;margin-inline:auto;
+ font-size:clamp(3.1rem,10vw,8.2rem);letter-spacing:.018em;
+ color:#e8fff5;text-shadow:0 1px 12px #0006;
+}
+.entry-trigger{
+ width:min(calc(var(--entry-match-width,210px)*1.50),calc(100vw - 34px));height:clamp(111px,10vw,158px);
+}
+.entry-chip path{vector-effect:non-scaling-stroke}
+.entry-chip .chip-silhouette{fill:#113d31;stroke:#a7e9c8}
+.entry-trigger .entry-start{
+ width:min(var(--entry-match-width,210px),100%);min-height:clamp(58px,5vw,82px);
+ color:#0a281e;background:#b4f0d3;padding:8px 15px;gap:clamp(8px,1.5vw,20px);
+}
+.entry-screen[lang="ru"] .entry-trigger .entry-start{font-size:clamp(2rem,4.3vw,3.8rem)}
+.entry-screen[lang="en"] .entry-trigger .entry-start{font-size:clamp(1.75rem,4.1vw,3.5rem)}

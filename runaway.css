@@ -1,0 +1,69 @@
+/* Crops of the original drawings; no additional artwork or animation library. */
+.runaway-strip{
+ position:relative;isolation:isolate;overflow:hidden;pointer-events:none;
+ height:clamp(50px,6.2vw,106px);
+ margin-inline:max(clamp(14px,2.5vw,50px),calc((100% - 1920px)/2));
+ --pattern:url('assets/optimized/spectral-figures-640.jpg');--crop:59% 40%;
+}
+.runaway-strip[data-stop="merch"]{--pattern:url('assets/optimized/organic-system-640.jpg');--crop:72% 56%}
+.runaway-strip[data-stop="panoramas"]{--pattern:url('assets/optimized/fluid-original-640.jpg');--crop:49% 59%}
+.runaway-strip[data-stop="contact"]{height:clamp(30px,3.5vw,54px)}
+.runaway-imprint{
+ position:absolute;inset:7% 0 7% 0;
+ background:linear-gradient(105deg,#194657cc,#5affd94d 48%,#438fe8a6),var(--pattern) var(--crop)/100% auto;
+ background-blend-mode:color,normal;
+ filter:saturate(.8) contrast(1.17);
+ mask-image:radial-gradient(ellipse 58% 53% at 43% 50%,#000 28%,#000b 59%,transparent 99%);
+ opacity:.3;
+}
+.runaway-strip[data-stop="merch"] .runaway-imprint{mask-image:radial-gradient(ellipse 49% 54% at 53% 50%,#000 25%,#000a 60%,transparent 99%)}
+.runaway-strip[data-stop="panoramas"] .runaway-imprint{mask-image:radial-gradient(ellipse 59% 43% at 50% 50%,#000 26%,#000b 62%,transparent 99%)}
+.runaway-strip[data-stop="contact"] .runaway-imprint{display:none}
+.runaway-ribbon{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.runaway-ribbon path{fill:none;vector-effect:non-scaling-stroke}
+.runaway-ribbon .ink{stroke:#6bf2e0;stroke-width:1;opacity:.26}
+.runaway-ribbon .trace{stroke:#94ffec;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 4px #4beed6)}
+.runaway-ribbon .stitch.ink{stroke-dasharray:3 5}
+.runaway-ribbon .runner{fill:#e0fff8;filter:drop-shadow(0 0 4px #7effdf)}
+.runaway-rail{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;overflow:hidden}
+.runaway-rail path{fill:none;stroke:#63e6d4;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 4px #56efd6)}
+.runaway-rail circle{fill:#d1fff5;filter:drop-shadow(0 0 5px #5df5d8)}
+@media(max-width:600px){.runaway-strip{height:54px}.runaway-strip[data-stop="contact"]{height:32px}}
+@media(prefers-reduced-motion:reduce){.runaway-rail,.runaway-ribbon .runner,.runaway-ribbon .trace{display:none}}
+
+/* Living conductive traces: soft stems become etched right angles and pads. */
+.runaway-ribbon .spring-branch{stroke:#9fffc3;stroke-width:1.3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:var(--bloom,.4)}
+.runaway-ribbon .spring-leaf{fill:#78d998;fill-opacity:.38;stroke:#aafbd1;stroke-width:.8;opacity:var(--bloom,.4)}
+.runaway-ribbon .spring-vein{stroke:#baffde;stroke-width:.55;opacity:var(--bloom,.4)}
+.runaway-ribbon .spring-pin{fill:#7cead8;stroke:#acfff3;stroke-width:.7;opacity:var(--bloom,.4)}
+.runaway-ribbon .spring-growth{filter:drop-shadow(0 0 2px #4dc97e55)}
+@media(prefers-reduced-motion:reduce){.runaway-ribbon .spring-branch{stroke-dasharray:none}}
+
+/* Spring green for the growth; ice blue for the circuitry. */
+.runaway-ribbon .spring-branch{stroke:#d2ff7b;stroke-width:1.5}
+.runaway-ribbon .spring-leaf{fill:#85db42;fill-opacity:.72;stroke:#d3ff8c;stroke-width:1.05}
+.runaway-ribbon .spring-vein{stroke:#efffc5;stroke-width:.75}
+.runaway-ribbon .spring-pin{fill:#75dfff;stroke:#e0f8ff;stroke-width:1.05;opacity:var(--charge,.22)}
+.runaway-ribbon .spring-circuit{stroke:#7bcfff;stroke-width:1.45;stroke-dasharray:1;stroke-dashoffset:1;opacity:var(--charge,.22);filter:drop-shadow(0 0 2px #47acfa)}
+.runaway-strip[data-stop="contact"] .runner{fill:#ebffdb;filter:drop-shadow(0 0 5px #85eabb)}
+@media(prefers-reduced-motion:reduce){.runaway-ribbon .spring-circuit{stroke-dasharray:none}}
+
+/* The main strike and its scattered aftershocks never compete with the art. */
+.runaway-ribbon .ink{opacity:.12;stroke-width:.7}
+.runaway-ribbon .trace{stroke:#affff1;stroke-width:1.5}
+.runaway-ribbon .spring-growth{opacity:.54}
+.runaway-ribbon .spring-leaf{fill:#82ca78;fill-opacity:.24;stroke:#b9efaa;stroke-width:.7}
+.runaway-ribbon .spring-circuit{stroke-width:.95}
+.runaway-ribbon .spring-pin{stroke-width:.75}
+.runaway-ribbon .spring-flare{
+ opacity:0;stroke:#c8ffef;stroke-width:1.5;stroke-linecap:round;
+ stroke-dasharray:.19 1;stroke-dashoffset:.19;filter:drop-shadow(0 0 3px #6df9dd);
+}
+.runaway-ribbon .afterstrike .spring-flare{animation:spring-echo 410ms var(--echo-delay) ease-out both}
+@keyframes spring-echo{
+ 0%{opacity:0;stroke-dashoffset:.19}
+ 17%{opacity:1}
+ 62%{opacity:.74}
+ 100%{opacity:0;stroke-dashoffset:-1}
+}
+@media(prefers-reduced-motion:reduce){.runaway-ribbon .afterstrike .spring-flare{animation:none}}

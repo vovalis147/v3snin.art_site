@@ -1,0 +1,192 @@
+/* Smoked mint glass: a bright cut edge, a darker core and a soft transmitted tint. */
+:root {
+ --glass-ink: #def9f0;
+ --glass-type: linear-gradient(180deg,#f8fffe 2%,#d5fff3 32%,#99d9d0 55%,#cbf7ec 76%,#ecfff9 100%);
+ --glass-surface: linear-gradient(155deg,#c9fff82b 0%,#70d5cb14 32%,#143d36b3 56%,#285d4eb0 94%);
+ --glass-highlight: inset 0 1px 0 #e1fff57a,inset 0 -1px 0 #62b8ad45,inset 0 0 12px #79e5d118,0 6px 24px #0003;
+}
+.entry-content :is(h2,.entry-kicker),
+.open-showcase :is(.compact-nav .mast-name,.compact-nav nav a span,.hero-copy h1,.band h2,#contact-title) {
+ color: var(--glass-ink);
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+ .entry-content :is(h2,.entry-kicker),
+ .open-showcase :is(.compact-nav .mast-name,.compact-nav nav a span,.hero-copy h1,.band h2,#contact-title) {
+  background-image:var(--glass-type);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;text-shadow:none;
+  filter:drop-shadow(0 1px 1px #031e19a8);
+ }
+ .open-showcase .compact-nav .mast-dot {color:inherit}
+}
+.open-showcase header.head.masthead.compact-nav {
+ background:linear-gradient(160deg,#24453ee0,#102620e8 48%,#19352ee6);
+ border-bottom:1px solid #b3ffe834;
+ box-shadow:inset 0 1px 0 #cbfff321,0 8px 22px #030e0b38;
+ -webkit-backdrop-filter:blur(12px) saturate(130%);
+ backdrop-filter:blur(12px) saturate(130%);
+}
+.open-showcase :is(.compact-nav .langs a,.hero-copy .button,.contact-icons .contact-icon) {
+ background:var(--glass-surface); color:var(--glass-ink);
+ box-shadow:var(--glass-highlight);
+}
+.open-showcase .compact-nav .langs a {border-radius:4px}
+.open-showcase .compact-nav a:is(:hover,:focus-visible) {color:#fff}
+.open-showcase .hero-copy .button {border-color:#b4f4df72}
+.entry-content .entry-kicker {filter:drop-shadow(0 1px 1px #02110d)}
+.entry-content h2 {filter:drop-shadow(0 1px 0 #9debda52) drop-shadow(0 3px 9px #001610c4)}
+.entry-chip .chip-silhouette {fill:url(#entry-glass);stroke:#bcfff0b8}
+.entry-chip .chip-pins {stroke:#95dfdd;opacity:.7}
+.entry-chip .chip-leaves {fill:#9ed5ab2e;stroke:#bbefba}
+.entry-trigger .entry-start {
+ color:#effffb;
+ background:linear-gradient(164deg,#e0fff8c4 0%,#a1e7d86b 5%,#70c3b342 24%,#13352caa 48%,#265b49b0 72%,#86dec67a 99%);
+ box-shadow:inset 0 2px 0 #eefff9d9,inset 0 -2px 0 #a2f8df9e,inset 0 0 20px #85ffe525;
+ text-shadow:0 1px 3px #001410;
+ -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+.entry-trigger .entry-start:hover {
+ background:linear-gradient(164deg,#dffff4e0,#90ebd97d 13%,#215a49b0 49%,#459c83b8 95%);
+}
+.entry-trigger .entry-start:focus-visible {
+ box-shadow:inset 0 0 0 3px #d9fff4,inset 0 0 22px #a3f7e377;
+}
+.entry-branches .entry-glass-track {
+ stroke:#9ce8df;stroke-width:2.7;stroke-dasharray:none;stroke-dashoffset:0;
+ opacity:.29;filter:none;
+}
+.entry-branches .entry-glass-track.track-fork {stroke-width:1.65;opacity:.22}
+.entry-branches path:is(.entry-bolt,.entry-fork) {
+ stroke:#edffff;filter:drop-shadow(0 0 1px #b2ffff) drop-shadow(0 0 4px #43e8e0bb);
+}
+.entry-branches .entry-fork {stroke:#acf7f3}
+.entry-strike .entry-branches .entry-leaf {stroke:#c7ffd6;fill:#8bf5c91d}
+.entry-branches .entry-pad {fill:#e8ffff}
+@media(forced-colors:active) {
+ .entry-content :is(h2,.entry-kicker),
+ .open-showcase :is(.compact-nav .mast-name,.compact-nav nav a span,.hero-copy h1,.band h2,#contact-title) {
+  background:none;color:CanvasText;filter:none;
+ }
+ .entry-trigger .entry-start {border:1px solid ButtonText;color:ButtonText}
+}
+
+/* Clear polished glass, with reflections confined to the edges. */
+:root {
+ --glass-type:linear-gradient(173deg,#f8ffff 5%,#d8f7f2 36%,#a3c6c3 52%,#f5fffd 60%,#c5dedc 88%);
+ --glass-surface:transparent;
+ --glass-highlight:inset 0 1px 0 #f0fff99e,inset 0 -1px 0 #91c4bb65,0 2px 8px #16392d33;
+}
+.open-showcase header.head.masthead.compact-nav{
+ background:transparent;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ border-bottom-color:#e4fff046;
+ box-shadow:inset 0 1px 0 #efffff29,0 1px 0 #05120fc4;
+}
+.open-showcase :is(.compact-nav .mast-name,.compact-nav nav a span,.compact-nav .langs a){
+ filter:drop-shadow(0 1px 1px #02100d) drop-shadow(0 0 3px #02100d);
+}
+.entry-chip :is(rect,path){vector-effect:non-scaling-stroke;fill:none}
+.entry-chip .chip-silhouette{stroke:url(#entry-polish);stroke-width:1.4}
+.entry-chip .chip-lid{stroke:#cbfff055;stroke-width:.65}
+.entry-chip .chip-pins{stroke:#bfdeda;stroke-width:1;opacity:.78}
+.entry-chip .chip-specular{stroke:#f4ffff;stroke-width:1.3;filter:drop-shadow(0 0 3px #9effe385)}
+.entry-chip .chip-index{stroke:#c8f7ec;stroke-width:1;opacity:.65}
+.entry-chip .chip-contacts{stroke:#e1fff8;stroke-width:3;opacity:.86}
+.entry-chip .chip-leaves{fill:none;stroke:#b8dac4}
+.entry-trigger .entry-start,
+.entry-trigger .entry-start:hover{
+ clip-path:none;border-radius:6px;background:transparent;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ box-shadow:none;color:#ecfff9;text-shadow:0 1px 3px #001911;
+}
+.entry-trigger .entry-start:hover{color:#fff;text-shadow:0 0 9px #95ead2a1}
+.entry-trigger:has(.entry-start:is(:hover,:focus-visible)) .chip-silhouette{stroke:#effffb}
+.entry-trigger .entry-start:focus-visible{outline:2px solid #d5fff7;outline-offset:3px;box-shadow:none}
+
+.entry-chip .chip-silhouette{fill:none}
+
+/* A single blackletter headline, with a full Cyrillic face. */
+.open-showcase .hero.prism-pane.editorial-intro #hero-title {
+ font-family:Germanica,Georgia,serif;
+ font-weight:400;
+ line-height:1.1;
+ letter-spacing:0;
+ max-width:100%;
+ color:#000;
+ background:none;
+ filter:none;
+ text-shadow:none;
+ transform:none;
+}
+
+/* Match the Russian hero to the Digital Art section, with two deliberate lines. */
+html[lang="ru"] .open-showcase .hero.prism-pane.editorial-intro #hero-title {
+ font-family:var(--display);
+ font-style:normal;
+ font-weight:450;
+ font-size:clamp(1.65rem,3.55vw,3.8rem);
+ letter-spacing:.005em;
+ line-height:1.04;
+ text-wrap:initial;
+}
+html[lang="ru"] #hero-title > span {display:block;white-space:nowrap}
+@media(min-width:761px) {
+ html[lang="ru"] .open-showcase .hero.prism-pane.editorial-intro .hero-copy {max-width:min(50%,32rem)}
+}
+@media(max-width:760px) {
+ html[lang="ru"] .open-showcase .hero.prism-pane.editorial-intro #hero-title {
+  font-size:clamp(1.36rem,8.3vw,3.35rem);
+ }
+}
+
+/* The navigation is opaque; the entrance and the rest of the glass stay as they are. */
+.open-showcase header.head.masthead.compact-nav {
+ background:#0a211b;
+ border-bottom-color:#264137;
+ box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.open-showcase .compact-nav :is(.mast-name,nav a span,.langs a) {
+ background:none;box-shadow:none;filter:none;
+ color:#d6f3e6;text-shadow:none;
+}
+.open-showcase .compact-nav nav a:is(:hover,:focus-visible) span,
+.open-showcase .compact-nav .langs a:is(:hover,:focus-visible,[aria-current=true]) {color:#fff}
+
+/* Four equal round links, without visible captions. */
+.open-showcase #contact .contact-icons {
+ grid-template-columns:repeat(4,auto);
+ width:auto;max-width:100%;gap:clamp(8px,2.6vw,27px);
+}
+.open-showcase #contact .contact-icons .contact-icon {
+ border-radius:50%;padding:0;box-shadow:none;background:none;
+}
+.open-showcase #contact .contact-icons .contact-symbol {
+ width:clamp(50px,10vw,76px);
+ margin:0;
+}
+.open-showcase #contact .contact-symbol :is(svg,img) {
+ display:block;width:74%;height:74%;object-fit:contain;
+}
+.open-showcase #contact .contact-symbol img {border-radius:50%}
+
+/* Give each logo a similar optical size and a little more room around it. */
+.open-showcase #contact .contact-icons {
+ gap:clamp(11px,3.1vw,39px);
+}
+.open-showcase #contact .contact-icons .contact-symbol {
+ width:clamp(52px,11vw,86px);
+}
+.open-showcase #contact .contact-icons .contact-symbol svg {width:88%;height:88%}
+.open-showcase #contact .contact-icons .contact-symbol img {width:76%;height:76%}
+
+.artwork-viewer-stage:not(.is-zoomed) {touch-action:pan-y pinch-zoom}
+.artwork-viewer-stage.is-zoomed {touch-action:pan-x pan-y pinch-zoom}
+
+/* Center the contact pair; do not reserve empty columns for removed links. */
+.open-showcase #contact .contact-icons {
+ display:flex;align-items:center;justify-content:center;justify-self:center;
+ gap:clamp(14px,2.4vw,30px);margin-inline:auto;
+}
+.open-showcase #contact .contact-icons .contact-icon {flex:none}
+.open-showcase #contact .contact-icons .contact-symbol {margin:0}
