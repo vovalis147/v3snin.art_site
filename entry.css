@@ -123,3 +123,51 @@
 }
 .entry-screen[lang="ru"] .entry-trigger .entry-start{font-size:clamp(2rem,4.3vw,3.8rem)}
 .entry-screen[lang="en"] .entry-trigger .entry-start{font-size:clamp(1.75rem,4.1vw,3.5rem)}
+
+/* A glass sensor: the fingerprint is drawn, never read. */
+.entry-screen .entry-content{padding-inline:16px}
+.entry-screen .entry-content h2{
+ font:700 clamp(3.6rem,11.8vw,9.1rem)/.86 Alumni,Manrope,system-ui,sans-serif;
+ letter-spacing:-.039em;white-space:nowrap;margin:0 auto clamp(24px,6.1vh,59px);
+ color:#e5faf2;
+}
+.entry-screen #entry-title b{font-weight:inherit;color:#9ce8ca}
+.entry-screen #entry-title .entry-domain{font-size:.72em;letter-spacing:.008em}
+.entry-screen #entry-title .entry-domain i{font-style:normal;color:#9ce8ca}
+.entry-screen .entry-content .entry-kicker{
+ margin-bottom:clamp(12px,2.4vh,24px);font-size:clamp(.55rem,1.35vw,.75rem);letter-spacing:.17em
+}
+.entry-screen .entry-trigger{width:clamp(90px,18vw,124px);height:auto;aspect-ratio:1}
+.entry-screen .entry-trigger .entry-start{
+ width:100%;height:100%;min-width:0;min-height:0;padding:0;border:0;border-radius:18%;
+ clip-path:none;background:none;box-shadow:none;backdrop-filter:none;
+ transition:transform 180ms ease;
+}
+.entry-screen .entry-trigger .entry-start:is(:hover,:active){background:none;box-shadow:none}
+.entry-screen .entry-trigger .entry-start:focus-visible{outline:1.5px solid #d5fff7;outline-offset:4px}
+.entry-screen .entry-start:active{transform:scale(.955)}
+.entry-touch{display:block;width:100%;height:100%;overflow:visible}
+.entry-touch :is(path,g){fill:none;stroke-linecap:round;stroke-linejoin:round}
+.touch-shell{stroke:url(#touch-edge);stroke-width:1.35;filter:drop-shadow(0 0 7px #78eac235)}
+.touch-pins{stroke:#9ae9d4;stroke-width:1;opacity:.76}
+.touch-edges{stroke:#d9fff3;stroke-width:1.1;opacity:.63}
+.touch-trace{stroke:#a1e9d8;stroke-width:.75;opacity:.5}
+.touch-print{stroke:#bdf6dd;stroke-width:1.9;transition:stroke 150ms ease,filter 150ms ease}
+.entry-start:is(:hover,:focus-visible) .touch-print{stroke:#edfff8;filter:drop-shadow(0 0 4px #85ffd6)}
+.touch-scan{stroke:#e8fff3;stroke-width:1.45;opacity:0}
+.entry-strike .touch-print{animation:touch-flare 255ms ease-out both}
+.entry-strike .touch-scan{animation:touch-scan 205ms ease-out both}
+.entry-strike .entry-content{animation-duration:410ms}
+@keyframes touch-flare{
+ 0%{stroke:#e5fff4;filter:drop-shadow(0 0 1px #85ffd6)}
+ 29%{stroke:#fff;filter:drop-shadow(0 0 6px #77ffd1)}
+ 100%{stroke:#96efd7;filter:drop-shadow(0 0 2px #85ffd6)}
+}
+@keyframes touch-scan{
+ 0%{transform:translateY(-21px);opacity:0}
+ 26%{opacity:.72}
+ 100%{transform:translateY(22px);opacity:0}
+}
+@media(max-width:360px){.entry-screen .entry-content h2{font-size:clamp(2.6rem,13vw,3.6rem)}}
+@media(prefers-reduced-motion:reduce){.entry-screen .entry-start,.touch-print{transition:none}}
+@media(forced-colors:active){.entry-touch :is(path,g){stroke:ButtonText}}
