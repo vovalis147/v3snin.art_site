@@ -53,7 +53,11 @@
     svg.append(...branches.map(b=>b.group),runner);
     return {wrap, imprint, trace, runner, branches, length:trace.getTotalLength()};
   });
+  const phone = matchMedia('(max-width: 700px)');
   const rail = make('svg', {class:'runaway-rail', 'aria-hidden':'true', opacity:0});
+  const syncRail = () => { rail.style.display = phone.matches ? 'none' : ''; };
+  syncRail();
+  phone.addEventListener('change', syncRail);
   const trail = make('path');
   const dot = make('circle', {r:2.6});
   rail.append(trail, dot);
@@ -122,11 +126,13 @@
       runner.setAttribute('opacity', isFinal && p >= .998 ? .82 : lit);
       imprint.style.opacity = String(.30 + lit*.48);
     }
-    const end = smooth(clamp((finish-.5)*2));
-    rail.setAttribute('opacity', smooth(clamp(pos/20)) * (1-end) * (1-.74*active));
-    trail.setAttribute('d', 'M '+(x+9*(1-launch))+' '+(y-23)+' Q '+(x+2)+' '+(y-11)+' '+x+' '+y);
-    dot.setAttribute('cx', x);
-    dot.setAttribute('cy', y);
+    if (!phone.matches) {
+      const end = smooth(clamp((finish-.5)*2));
+      rail.setAttribute('opacity', smooth(clamp(pos/20)) * (1-end) * (1-.74*active));
+      trail.setAttribute('d', 'M '+(x+9*(1-launch))+' '+(y-23)+' Q '+(x+2)+' '+(y-11)+' '+x+' '+y);
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+    }
     if (pos !== target) frame=requestAnimationFrame(draw);
   }
   function queue(){ if(!frame) frame=requestAnimationFrame(draw); }
